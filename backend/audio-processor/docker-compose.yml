@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  audio-processor:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=https://api.deepseek.com
+      - HF_TOKEN=${HF_TOKEN}
+      - WHISPER_MODEL=base
+      - DEVICE=cpu
+      - COMPUTE_TYPE=int8
+    volumes:
+      # Persist model cache
+      - whisper-cache:/root/.cache/whisper
+      - hf-cache:/root/.cache/huggingface
+    restart: unless-stopped
+    
+  # Optional: Run with GPU support
+  audio-processor-gpu:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=https://api.deepseek.com
+      - HF_TOKEN=${HF_TOKEN}
+      - WHISPER_MODEL=large-v3
+      - DEVICE=cuda
+      - COMPUTE_TYPE=float16
+    volumes:
+      - whisper-cache:/root/.cache/whisper
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - gpu
+    restart: unless-stopped
+
+volumes:
+  whisper-cache:
+  hf-cache:
+

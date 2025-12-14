@@ -15,9 +15,14 @@
 #define WIFI_PASS "YOUR_PASSWORD"
 #endif
 
-// Azure Backend
+// Backend URL (local audio processor or Azure)
+#ifndef BACKEND_URL
+#define BACKEND_URL "http://localhost:8000"  // Local: http://localhost:8000, Azure: https://your-function.azurewebsites.net/api
+#endif
+
+// Legacy Azure support
 #ifndef AZURE_FUNCTION_URL
-#define AZURE_FUNCTION_URL "https://your-function.azurewebsites.net/api"
+#define AZURE_FUNCTION_URL BACKEND_URL
 #endif
 
 // Audio Configuration

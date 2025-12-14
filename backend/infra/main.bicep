@@ -7,9 +7,9 @@ param projectName string = 'wearableai'
 @description('The Azure region for deployment')
 param location string = resourceGroup().location
 
-@description('The SKU for the App Service Plan')
-@allowed(['B1', 'B2', 'S1', 'S2', 'P1v2', 'P2v2'])
-param appServiceSku string = 'B1'
+@description('The SKU for the App Service Plan (Y1 = Consumption/Free)')
+@allowed(['Y1', 'B1', 'B2', 'S1', 'S2', 'P1v2', 'P2v2'])
+param appServiceSku string = 'Y1'
 
 @description('The SKU for Cosmos DB')
 @allowed(['Free', 'Serverless', 'Provisioned'])
@@ -58,12 +58,13 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// App Service Plan for Functions
+// App Service Plan for Functions (Consumption plan for free tier)
 resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
   name: appServicePlanName
   location: location
   sku: {
     name: appServiceSku
+    tier: appServiceSku == 'Y1' ? 'Dynamic' : 'Basic'
   }
   properties: {
     reserved: true // Linux
@@ -134,7 +135,7 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
         }
         {
           name: 'OPENAI_DEPLOYMENT'
-          value: 'gpt-4'
+          value: 'gpt-4o'
         }
       ]
     }
@@ -250,10 +251,10 @@ resource openAiService 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
 }
 
-// OpenAI GPT-4 Deployment
+// OpenAI GPT-4o Deployment (using latest available model)
 resource gpt4Deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAiService
-  name: 'gpt-4'
+  name: 'gpt-4o'
   sku: {
     name: 'Standard'
     capacity: 10
@@ -261,8 +262,8 @@ resource gpt4Deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4'
-      version: '0613'
+      name: 'gpt-4o'
+      version: '2024-08-06'
     }
   }
 }

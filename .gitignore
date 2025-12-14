@@ -2,3 +2,6 @@ node_modules
 .next
 .pio
 dist
+
+# Local Netlify folder
+.netlify
