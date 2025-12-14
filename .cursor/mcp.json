@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dev-mcp": {
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "cd '/Users/abedmreyan/Desktop/MCP Servers/Dev MCP ' && source .env 2>/dev/null; node dist/index.js"
+      ],
+      "env": {}
+    }
+  }
+}

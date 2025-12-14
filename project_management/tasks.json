@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "id": "P1-001",
+      "title": "Phase 1: Core End-to-End Pipeline Setup",
+      "description": "Implement audio capture on ESP32, stream to Azure, perform basic transcription, and display on a simple Netlify frontend.",
+      "status": "new",
+      "created_at": "2025-12-14"
+    }
+  ]
+}
+
