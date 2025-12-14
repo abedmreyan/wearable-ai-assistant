@@ -8,3 +8,11 @@
 | P4-001 | Phase 4: On-Device Intelligence & MCP | PR Ready | AI-Dev-Agent | 100% | TFLite Wake Word + Power Mgmt + MCP Webhooks |
 | P5-001 | Phase 5: Optimization and Polish | Complete | AI-Dev-Agent | 100% | Bicep IaC + OTA + Full Docs |
 
+## Deployment Status
+
+| Resource | Status | URL |
+|----------|--------|-----|
+| **GitHub Repo** | ✅ Deployed | https://github.com/abedmreyan/wearable-ai-assistant |
+| **Netlify Site** | ✅ Created | https://wearable-ai-assistant.netlify.app |
+| **Azure Backend** | ⏳ Pending | Requires `az login` authentication |
+
